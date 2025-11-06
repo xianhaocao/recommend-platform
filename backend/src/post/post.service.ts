@@ -10,15 +10,15 @@ export class PostService {
   ];
 
   private posts: Post[] = [
-    { id: 1, title: 'Post 1', content: 'Content 1', likes: 0, author: this.users[0] },
-    { id: 2, title: 'Post 2', content: 'Content 2', likes: 0, author: this.users[1] },
+    { id: 1, title: 'Post 1', content: 'Content 1', likes: 0, author: this.users[0], tags: [] },
+    { id: 2, title: 'Post 2', content: 'Content 2', likes: 0, author: this.users[1], tags: [] },
   ];
 
   async findAll(): Promise<Post[]> {
     return this.posts;
   }
 
-  async create(title: string, content: string, authorId: number): Promise<Post> {
+  async create(title: string, content: string, authorId: number, tags: any[] = []): Promise<Post> {
     const author = this.users.find(u => u.id === authorId);
     if (!author) {
       throw new Error('User not found');
@@ -29,6 +29,7 @@ export class PostService {
       content,
       likes: 0,
       author,
+      tags,
     };
     this.posts.push(newPost);
     return newPost;

@@ -14,7 +14,7 @@ export class RecommendationResolver {
   async recommendForUser(
     @Args('userId', { type: () => Int }) userId: number,
     @Args('topN', { type: () => Int, nullable: true }) topN?: number,
-    @Args('type', { nullable: true }) type?: 'itemcf' | 'content' | 'hybrid' | 'diverse' | 'social',
+    @Args('type', { nullable: true }) type?: 'itemcf' | 'content' | 'hybrid' | 'diverse' | 'social' | 'auto',
     @Args('diversity', { type: () => Int, nullable: true }) diversity?: number,
   ): Promise<Post[]> {
     const n = topN || 10;
@@ -38,8 +38,11 @@ export class RecommendationResolver {
         postIds = await this.recommendationService.socialGraphBasedRecommendation(userId, n);
         break;
       case 'hybrid':
-      default:
         postIds = await this.recommendationService.hybridRecommendation(userId, n);
+        break;
+      case 'auto':
+      default:
+        postIds = await this.recommendationService.getRecommendations(userId, n);
         break;
     }
 
