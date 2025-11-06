@@ -7,6 +7,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { PostModule } from './post/post.module';
+import { BehaviorModule } from './behavior/behavior.module';
+import { RecommendationModule } from './recommendation/recommendation.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { PostModule } from './post/post.module';
     }),
     UserModule,
     PostModule,
+    BehaviorModule,
+    RecommendationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
