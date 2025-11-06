@@ -1,18 +1,10 @@
-import { Resolver, Query, Mutation, Args, ResolveField, Parent } from '@nestjs/graphql';
-import { Inject } from '@nestjs/common';
+import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { Post } from './post.entity';
 import { PostService } from './post.service';
-import * as DataLoader from 'dataloader';
-import { User } from '../user/user.entity';
 
 @Resolver(() => Post)
 export class PostResolver {
   constructor(private readonly postService: PostService) {}
-
-  @ResolveField(() => User)
-  async author(@Parent() post: Post, @Inject('USER_LOADER') userLoader: DataLoader<number, User>) {
-    return userLoader.load(post.author.id);
-  }
 
   @Query(() => [Post])
   posts() {

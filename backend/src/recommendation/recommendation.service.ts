@@ -1,12 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { BehaviorService } from '../behavior/behavior.service';
 import { PostService } from '../post/post.service';
+import { SocialGraphService } from '../social-graph/social-graph.service';
 
 @Injectable()
 export class RecommendationService {
   constructor(
     private readonly behaviorService: BehaviorService,
     private readonly postService: PostService,
+    private readonly socialGraphService: SocialGraphService,
   ) {}
 
   // 基于ItemCF的协同过滤算法
@@ -260,5 +262,63 @@ export class RecommendationService {
     }
 
     return recommended;
+  }
+
+  // 基于社交图的推荐 - 利用用户社交关系提高召回效率
+  async socialGraphBasedRecommendation(userId: number, topN: number = 10) {
+    // 获取用户的社交关系（关注、粉丝、好友）
+    const [following, followers, friends] = await Promise.all([
+      this.socialGraphService.getFollowing(userId),
+      this.socialGraphService.getFollowers(userId),
+      this.socialGraphService.getFriends(userId)
+    ]);
+
+    // 合并所有相关用户
+    const relatedUsers = new Set([...following, ...followers, ...friends]);
+    if (relatedUsers.size === 0) {
+      // 如果没有社交关系，返回混合推荐结果
+      return this.hybridRecommendation(userId, topN);
+    }
+
+    // 获取所有相关用户的行为数据
+    const allBehaviors = await this.behaviorService.getAllBehaviors();
+    const relatedUserBehaviors = allBehaviors.filter(behavior => 
+      relatedUsers.has(behavior.userId)
+    );
+
+    // 计算相关用户喜欢的帖子
+    const postScores = new Map<number, number>();
+    for (const behavior of relatedUserBehaviors) {
+      if (behavior.behaviorType === 'like' || behavior.behaviorType === 'comment' || behavior.behaviorType === 'share') {
+        const currentScore = postScores.get(behavior.postId) || 0;
+        postScores.set(behavior.postId, currentScore + behavior.score);
+      }
+    }
+
+    // 获取用户自己的行为数据，过滤掉已经看过的帖子
+    const userBehaviors = await this.behaviorService.getUserBehaviors(userId);
+    const userPostIds = new Set(userBehaviors.map(behavior => behavior.postId));
+
+    // 过滤掉用户已经看过的帖子并排序
+    const recommendedPostIds = Array.from(postScores.entries())
+      .filter(([postId]) => !userPostIds.has(postId))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, topN)
+      .map(([postId]) => postId);
+
+    // 如果社交推荐结果不足，用混合推荐补充
+    if (recommendedPostIds.length < topN) {
+      const hybridRecs = await this.hybridRecommendation(userId, topN * 2);
+      const remaining = topN - recommendedPostIds.length;
+      
+      for (const postId of hybridRecs) {
+        if (!recommendedPostIds.includes(postId) && !userPostIds.has(postId)) {
+          recommendedPostIds.push(postId);
+          if (recommendedPostIds.length >= topN) break;
+        }
+      }
+    }
+
+    return recommendedPostIds;
   }
 }
