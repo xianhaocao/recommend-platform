@@ -16,6 +16,21 @@ export class User {
   @Field()
   password: string;
 
+  @Field(() => Int, { nullable: true })
+  age?: number;
+
+  @Field({ nullable: true })
+  gender?: string;
+
+  @Field({ nullable: true })
+  location?: string;
+
+  @Field({ nullable: true })
+  occupation?: string;
+
+  @Field(() => [String], { nullable: true })
+  interests?: string[];
+
   @Field(() => [Post])
   posts: Post[];
 
