@@ -1,0 +1,29 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Post {
+  id: Int!
+  title: String!
+  content: String!
+  likes: Int!
+  author: User!
+}
+
+type User {
+  id: Int!
+  username: String!
+  email: String!
+  password: String!
+  posts: [Post!]!
+}
+
+type Query {
+  users: [User!]!
+  posts: [Post!]!
+}
+
+type Mutation {
+  createUser(username: String!, email: String!, password: String!): User!
+  createPost(title: String!, content: String!, authorId: Float!): Post!
+}
