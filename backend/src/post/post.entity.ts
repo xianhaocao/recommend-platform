@@ -1,5 +1,6 @@
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { User } from '../user/user.entity';
+import { Tag } from '../tag/tag.entity';
 
 @ObjectType()
 export class Post {
@@ -17,4 +18,7 @@ export class Post {
 
   @Field(() => User)
   author: User;
+
+  @Field(() => [Tag])
+  tags: Tag[];
 }

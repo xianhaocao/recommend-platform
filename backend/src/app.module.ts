@@ -10,6 +10,8 @@ import { PostModule } from './post/post.module';
 import { BehaviorModule } from './behavior/behavior.module';
 import { RecommendationModule } from './recommendation/recommendation.module';
 import { SocialGraphModule } from './social-graph/social-graph.module';
+import { TagModule } from './tag/tag.module';
+import { TagSchedulerModule } from './tag/tag-scheduler.module';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { SocialGraphModule } from './social-graph/social-graph.module';
     BehaviorModule,
     RecommendationModule,
     SocialGraphModule,
+    TagModule,
+    TagSchedulerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

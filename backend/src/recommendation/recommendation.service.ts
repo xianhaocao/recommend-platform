@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { BehaviorService } from '../behavior/behavior.service';
 import { PostService } from '../post/post.service';
 import { SocialGraphService } from '../social-graph/social-graph.service';
+import { TagService } from '../tag/tag.service';
 
 @Injectable()
 export class RecommendationService {
@@ -9,6 +10,7 @@ export class RecommendationService {
     private readonly behaviorService: BehaviorService,
     private readonly postService: PostService,
     private readonly socialGraphService: SocialGraphService,
+    private readonly tagService: TagService,
   ) {}
 
   // 基于ItemCF的协同过滤算法
