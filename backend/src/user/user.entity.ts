@@ -1,5 +1,6 @@
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Post } from '../post/post.entity';
+import { UserRelation } from './user-relation.entity';
 
 @ObjectType()
 export class User {
@@ -17,4 +18,13 @@ export class User {
 
   @Field(() => [Post])
   posts: Post[];
+
+  @Field(() => [UserRelation])
+  following: UserRelation[];
+
+  @Field(() => [UserRelation])
+  followers: UserRelation[];
+
+  @Field(() => [UserRelation])
+  friends: UserRelation[];
 }

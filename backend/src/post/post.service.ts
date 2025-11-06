@@ -5,8 +5,8 @@ import { User } from '../user/user.entity';
 @Injectable()
 export class PostService {
   private users: User[] = [
-    { id: 1, username: 'user1', email: 'user1@example.com', password: 'password1', posts: [] },
-    { id: 2, username: 'user2', email: 'user2@example.com', password: 'password2', posts: [] },
+    { id: 1, username: 'user1', email: 'user1@example.com', password: 'password1', posts: [], following: [], followers: [], friends: [] },
+    { id: 2, username: 'user2', email: 'user2@example.com', password: 'password2', posts: [], following: [], followers: [], friends: [] },
   ];
 
   private posts: Post[] = [
